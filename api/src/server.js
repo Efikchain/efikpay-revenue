@@ -447,7 +447,7 @@ app.post(
       }
 
       const ref =
-        reference("EFIKPAY");
+        makeRef(req);
 
       await client.query(
         `
@@ -553,7 +553,7 @@ app.post(
       await client.query("ROLLBACK");
 
       res.status(400).json({
-        error: error.message
+        error: safeMessage(error)
       });
 
     } finally {
@@ -596,3 +596,15 @@ app.listen(
     );
   }
 );
+function makeRef(req) {
+  const key = String(req.get("Idempotency-Key") || "")
+    .replace(/[^A-Za-z0-9_-]/g, "")
+    .slice(0, 64);
+  return key ? `EFIKPAY-${req.user.sub}-${key}` : reference("EFIKPAY");
+}
+
+function safeMessage(error) {
+  if (error.code === "23505") return "Duplicate request";
+  if (error.code) return "Transfer failed. Please try again.";
+  return error.message;
+}

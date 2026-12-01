@@ -4,3 +4,7 @@ node_modules/
 .env.swp
 *.zip
 .agents/
+server.log
+test.sh
+server.log
+test.sh
