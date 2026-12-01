@@ -11,6 +11,7 @@ import {
   createToken,
   authRequired
 } from "./auth.js";
+import { paymentRouter, stripeWebhookHandler } from "./payments.js";
 
 const app = express();
 
@@ -22,9 +23,12 @@ app.use(
   })
 );
 
+app.post("/api/payments/webhook", express.raw({ type: "application/json" }), stripeWebhookHandler);
 app.use(express.json({
   limit: "1mb"
 }));
+
+app.use("/api/payments", paymentRouter);
 
 function reference(prefix = "EFIK") {
   return `${prefix}-${Date.now()}-${crypto.randomBytes(5).toString("hex")}`;
@@ -39,7 +43,7 @@ app.get("/health", async (_req, res) => {
       brand: "EfikPay",
       service: "EfikPay Core",
       network: "EfikChain",
-      chainId: Number(process.env.EFIKCHAIN_ID || 1997)
+      chainId: Number(process.env.EFIKCHAIN_ID || 199714)
     });
   } catch {
     res.status(503).json({
@@ -50,6 +54,10 @@ app.get("/health", async (_req, res) => {
 });
 
 
+app.get("/wallet.js", (_req, res) => { res.type("text/javascript"); res.sendFile(process.cwd() + "/public/wallet.js"); });
+app.get("/wallet.css", (_req, res) => { res.type("text/css"); res.sendFile(process.cwd() + "/public/wallet.css"); });
+app.get("/app", (_req, res) => { res.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:[STRIPPED] connect-src 'self'"); res.sendFile(process.cwd() + "/public/wallet.html"); });
+app.get("/wallet", (_req, res) => { res.sendFile(process.cwd() + "/public/wallet.html"); });
 app.get("/", (_req, res) => {
   res.json({ ok: true, brand: "EfikPay", service: "EfikPay Core", message: "EfikPay API is running", health: "/health" });
 });
@@ -567,8 +575,7 @@ app.get(
 
       chainId:
         Number(
-          process.env.EFIKCHAIN_ID ||
-          1997
+          process.env.EFIKCHAIN_ID || 199714
         ),
 
       rpc:
