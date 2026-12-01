@@ -50,6 +50,10 @@ app.get("/health", async (_req, res) => {
 });
 
 
+app.get("/", (_req, res) => {
+  res.json({ ok: true, brand: "EfikPay", service: "EfikPay Core", message: "EfikPay API is running", health: "/health" });
+});
+
 // REGISTER
 app.post("/api/auth/register", async (req, res) => {
   try {
