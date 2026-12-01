@@ -494,8 +494,8 @@ app.post(
           metadata
         )
         VALUES
-        ($1,$2,'internal_transfer','debit',$3,$4,$5,'posted',$6),
-        ($7,$8,'internal_transfer','credit',$3,$4,$5,'posted',$9)
+        ($1,$2,'internal_transfer','debit',$3,$4,$5::text||':debit','posted',$6),
+        ($7,$8,'internal_transfer','credit',$3,$4,$5::text||':credit','posted',$9)
         `,
         [
           req.user.sub,
