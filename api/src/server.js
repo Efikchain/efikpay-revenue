@@ -45,7 +45,8 @@ app.get("/health", async (_req, res) => {
       network: "EfikChain",
       chainId: Number(process.env.EFIKCHAIN_ID || 199714)
     });
-  } catch {
+  } catch (err) {
+    console.error("Health DB error:", err.message);
     res.status(503).json({
       ok: false,
       error: "Database unavailable"
