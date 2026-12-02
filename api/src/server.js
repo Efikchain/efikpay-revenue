@@ -62,6 +62,7 @@ app.get("/wallet.js", (_req, res) => { res.type("text/javascript"); res.sendFile
 app.get("/wallet.css", (_req, res) => { res.type("text/css"); res.sendFile(process.cwd() + "/public/wallet.css"); });
 app.get("/app", (_req, res) => { res.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:[STRIPPED] connect-src 'self'"); res.sendFile(process.cwd() + "/public/wallet.html"); });
 app.get("/wallet", (_req, res) => { res.sendFile(process.cwd() + "/public/wallet.html"); });
+app.get("/", (_req, res) => res.redirect("/app"));
 app.get("/", (_req, res) => {
   res.json({ ok: true, brand: "EfikPay", service: "EfikPay Core", message: "EfikPay API is running", health: "/health" });
 });
