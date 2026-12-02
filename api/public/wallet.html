@@ -1,15 +1,25 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EfikPay</title><link rel="stylesheet" href="/wallet.css"></head><body>
-<div class="phone">
-<header><div class="logo">🐉 EfikPay</div><div class="sandbox">SANDBOX TEST</div></header>
-<div id="auth" class="card"><h2>Welcome to EfikPay</h2><p class="sub">Your real money wallet. Safe, fast, simple.</p><div id="msg" class="err"></div><div id="okmsg" class="ok"></div><input id="firstName" placeholder="First Name"><input id="lastName" placeholder="Last Name"><input id="phone" placeholder="Phone Number"><input id="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password"><button id="btnReg">Create Account</button><button id="btnLogin" class="g">Login</button></div>
-<div id="kyc" class="card" style="display:none"><h2>Verify Your Identity</h2><p class="sub">Complete KYC to unlock your wallet. This is required by banking regulation.</p><div id="kycmsg" class="err"></div><input id="bvn" placeholder="BVN (11 digits)"><input id="nin" placeholder="NIN (11 digits)"><input id="dob" placeholder="Date of Birth"><input id="addr" placeholder="Home Address"><button id="btnKyc" class="g">Verify & Continue</button></div>
-<div id="dash" style="display:none">
-<div class="balance-card"><div class="greet">Hello, <b id="uname"></b> 👋</div><div class="label">Total Balance</div><div class="bal" id="bal">₦ 0.00</div><div class="acct"><span>EfikPay ID</span><b id="acctNum"></b><button id="btnCopy" class="mini">Copy</button></div><div class="bank">EfikPay • <span id="kycstatus"></span></div></div>
-<div class="actions"><button id="btnSendShow">↑<br>Send</button><button id="btnReceive">↓<br>Receive</button><button id="btnTopupShow" class="g">+<br>Top-Up</button><button id="btnHistory">≡<br>History</button></div>
-<div id="receive" class="card" style="display:none"><h3>Receive Money</h3><p class="sub">Share your account number. Anyone can send to you.</p><div class="acct-big" id="acctBig"></div><button id="btnCopy2">Copy Account Number</button></div>
-<div id="send" class="card" style="display:none"><h3>Send Money</h3><input id="to" placeholder="Receiver Account / Email"><input id="amt" placeholder="Amount"><div class="small" id="sendmsg"></div><button id="sendBtn" class="g">Send Money</button></div>
-<div id="topup" class="card" style="display:none"><h3>Top-Up Wallet</h3><p class="sub">Add money to your wallet securely.</p><input id="topAmt" placeholder="Amount"><div class="small" id="topmsg"></div><button id="btnTopup" class="g">Top-Up Now</button></div>
-<div class="card"><h3>Recent Transactions</h3><div id="txs">No transactions yet.</div></div>
-<button id="btnLogout" class="link">Logout</button>
-</div></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101513"><title>EfikPay</title><link rel="stylesheet" href="/wallet.css"></head><body>
+<div id="toast"></div>
+<main id="auth" class="screen"><div class="brand">EfikPay<span class="sbx">SANDBOX</span></div>
+<h1 id="hdr">Welcome back</h1><p class="mut">Send and receive money with EfikPay users.</p>
+<div id="authmsg" class="msg"></div>
+<div id="regf" hidden><input id="firstName" placeholder="First name" autocomplete="given-name"><input id="lastName" placeholder="Last name" autocomplete="family-name"><input id="phone" type="tel" placeholder="Phone number" autocomplete="tel"></div>
+<input id="email" type="email" placeholder="Email address" autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">
+<button id="btnMain" class="btn">Log in</button><button id="btnSwap" class="btn alt">Create an account</button></main>
+<section id="home" class="screen" hidden>
+<div class="top"><div><small>Hello,</small><h2 id="uname"></h2></div><span class="sbx">SANDBOX</span></div>
+<div class="hero"><div class="row"><span>Available balance</span><button id="eye" class="ghost" aria-label="Show or hide balance">👁</button></div><div id="bal" class="bal">₦0.00</div>
+<div class="id"><span>EfikPay ID</span><b id="eid">—</b><button class="mini" data-copy="eid">Copy</button></div><div class="small"><span id="kyc"></span></div>
+<button class="btn" data-soon="Add Money">+ Add Money</button></div>
+<div class="grid4"><button data-go="send"><i>↗</i>Transfer</button><button data-go="receive"><i>↙</i>Pay Me</button><button data-go="txs"><i>☰</i>Transactions</button><button data-go="reports"><i>📊</i>Reports</button></div>
+<div class="grid4"><button data-soon="Airtime"><i>📱</i>Airtime</button><button data-soon="Data"><i>📶</i>Data</button><button data-soon="Betting"><i>⚽</i>Betting</button><button data-soon="Bills"><i>💡</i>Bills</button><button data-soon="Loan"><i>💳</i>Loan</button><button data-soon="SafeBox"><i>🔒</i>SafeBox</button><button data-soon="POS"><i>🧾</i>POS</button><button data-soon="More"><i>⋯</i>More</button></div>
+<div class="card"><div class="row"><b>Recent</b><button class="link" data-go="txs">See all</button></div><div id="recent"></div></div></section>
+<section id="send" class="screen" hidden><button class="link" data-go="home">← Back</button><h1>Transfer</h1><p class="mut">Send to another EfikPay user by email.</p><div id="sendmsg" class="msg"></div>
+<input id="to" type="email" placeholder="Receiver’s EfikPay email"><input id="amt" type="number" inputmode="decimal" placeholder="Amount (₦)"><button id="sendBtn" class="btn">Send money</button></section>
+<section id="receive" class="screen" hidden><button class="link" data-go="home">← Back</button><h1>Pay Me</h1><p class="mut">Share your EfikPay ID. It works for EfikPay users only, not bank transfers.</p><div id="eidbig" class="big">—</div><button class="btn" data-copy="eidbig">Copy EfikPay ID</button><button id="btnShare" class="btn alt">Share</button></section>
+<section id="txs" class="screen" hidden><button class="link" data-go="home">← Back</button><h1>Transactions</h1><div class="tabs"><button data-f="all">All</button><button data-f="in">Money in</button><button data-f="out">Money out</button></div><div class="card" id="txlist"></div></section>
+<section id="reports" class="screen" hidden><button class="link" data-go="home">← Back</button><h1>Reports</h1><p class="mut">This month</p><div class="card"><div class="row"><span>Money in</span><b id="rin" class="in"></b></div><div class="row" style="margin-top:12px"><span>Money out</span><b id="rout" class="out"></b></div></div></section>
+<section id="me" class="screen" hidden><h1>Me</h1><div class="card"><div class="row"><span>Name</span><b id="mname"></b></div><div class="row" style="margin-top:10px"><span>Email</span><b id="memail"></b></div><div class="row" style="margin-top:10px"><span>Phone</span><b id="mphone"></b></div><div class="row" style="margin-top:10px"><span>EfikPay ID</span><b id="mid"></b></div><div class="row" style="margin-top:10px"><span>KYC</span><b id="mkyc"></b></div></div><button id="btnLogout" class="btn alt">Log out</button></section>
+<section id="soon" class="screen" hidden><button class="link" data-go="home">← Back</button><h1 id="soontitle"></h1><p id="soontext" class="mut"></p></section>
+<nav id="nav" hidden><button data-go="home">Home</button><button data-go="savings">Savings</button><button data-go="support">Support</button><button data-go="me">Me</button></nav>
 <script src="/wallet.js"></script></body></html>
