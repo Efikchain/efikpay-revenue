@@ -12,7 +12,7 @@ function doKyc(){let bvn=$('bvn').value.trim();if(bvn.length!==11||!/^\d+$/.test
 async function openDash(){$('kyc').style.display='none';$('dash').style.display='block';if(!curUser){try{curUser=JSON.parse(localStorage.getItem('efik_user')||'null')}catch(e){}}
 let name=((curUser&&curUser.first_name)||(curUser&&curUser.firstName)||'')+' '+((curUser&&curUser.last_name)||(curUser&&curUser.lastName)||'');$('uname').textContent=name.trim()||'Customer';
 let acct=(curUser&&curUser.account_number)||(curUser&&curUser.id)||'';$('acctNum').textContent=acct;$('acctBig').textContent=acct;
-$('kycstatus').textContent=localStorage.getItem('efik_kyc_done')?'KYC Verified':'KYC Pending';
+$('kycstatus').textContent=(curUser&&curUser.kyc_status==='verified')?'KYC Verified':'KYC Pending';
 let w=await fetch('/api/wallets',{headers:{Authorization:'Bearer '+token}});let wj=await w.json();myWallets=Array.isArray(wj)?wj:(wj.wallets||[]);
 let ngn=myWallets.find(x=>x.currency==='NGN')||myWallets[0]||{};let bal=Number(ngn.balance||ngn.available_balance||0);$('bal').textContent='₦ '+bal.toLocaleString(undefined,{minimumFractionDigits:2});
 let t=await fetch('/api/transactions',{headers:{Authorization:'Bearer '+token}});let tj=await t.json();let list=Array.isArray(tj)?tj:(tj.transactions||[]);if(!list.length){$('txs').textContent='No transactions yet.'}else{$('txs').innerHTML=list.slice(0,20).map(x=>{let amt=Number(x.amount||0);let label=(x.entry_type||'')==='stripe_top_up'?'Top-Up':(x.direction==='credit'?'Received':'Sent');return '<div class="tx"><b>'+label+'</b> • ₦'+amt.toLocaleString()+'<br><span class="small">'+(x.reference||'')+' • '+(x.created_at||'').slice(0,10)+'</span></div>'}).join('')}}

@@ -134,7 +134,8 @@ app.post("/api/auth/register", async (req, res) => {
         phone,
         first_name,
         last_name,
-        kyc_status
+        kyc_status,
+        account_number
       `,
       [
         email.toLowerCase(),
@@ -246,6 +247,7 @@ app.get(
         first_name,
         last_name,
         kyc_status,
+        account_number,
         status,
         created_at
       FROM users
