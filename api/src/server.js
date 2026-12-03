@@ -15,6 +15,8 @@ import {
 import { paymentRouter, stripeWebhookHandler } from "./payments.js";
 
 const app = express();
+app.get('/api/config', (req, res) => res.json({ env: process.env.APP_ENV === 'production' ? 'live' : 'sandbox' }));
+
 app.set("trust proxy", 1);
 app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false }));
 

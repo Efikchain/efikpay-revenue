@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101513"><title>EfikPay</title><link rel="stylesheet" href="/wallet.css"></head><body>
 <div id="toast"></div>
-<main id="auth" class="screen"><div class="brand">EfikPay<span class="sbx">SANDBOX</span></div>
+<main id="auth" class="screen"><div class="brand">EfikPay<span class="sbx" hidden>SANDBOX</span></div>
 <h1 id="hdr">Welcome back</h1><p class="mut">Send and receive money with EfikPay users.</p>
 <div id="authmsg" class="msg"></div>
 <div id="regf" hidden><input id="firstName" placeholder="First name" autocomplete="given-name"><input id="lastName" placeholder="Last name" autocomplete="family-name"><input id="phone" type="tel" placeholder="Phone number" autocomplete="tel"></div>
 <input id="email" type="email" placeholder="Email address" autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="current-password">
 <button id="btnMain" class="btn">Log in</button><button id="btnSwap" class="btn alt">Create an account</button></main>
 <section id="home" class="screen" hidden>
-<div class="top"><div><small>Hello,</small><h2 id="uname"></h2></div><span class="sbx">SANDBOX</span></div>
+<div class="top"><div><small>Hello,</small><h2 id="uname"></h2></div><span class="sbx" hidden>SANDBOX</span></div>
 <div class="hero"><div class="row"><span>Available balance</span><button id="eye" class="ghost" aria-label="Show or hide balance">👁</button></div><div id="bal" class="bal">₦0.00</div>
 <div class="id"><span>EfikPay ID</span><b id="eid">—</b><button class="mini" data-copy="eid">Copy</button></div><div class="small"><span id="kyc"></span></div>
 <button class="btn" data-soon="Add Money">+ Add Money</button></div>
@@ -22,4 +22,10 @@
 <section id="me" class="screen" hidden><h1>Me</h1><div class="card"><div class="row"><span>Name</span><b id="mname"></b></div><div class="row" style="margin-top:10px"><span>Email</span><b id="memail"></b></div><div class="row" style="margin-top:10px"><span>Phone</span><b id="mphone"></b></div><div class="row" style="margin-top:10px"><span>EfikPay ID</span><b id="mid"></b></div><div class="row" style="margin-top:10px"><span>KYC</span><b id="mkyc"></b></div></div><button id="btnLogout" class="btn alt">Log out</button></section>
 <section id="soon" class="screen" hidden><button class="link" data-go="home">← Back</button><h1 id="soontitle"></h1><p id="soontext" class="mut"></p></section>
 <nav id="nav" hidden><button data-go="home">Home</button><button data-go="savings">Savings</button><button data-go="support">Support</button><button data-go="me">Me</button></nav>
-<script src="/wallet.js"></script></body></html>
+<script src="/wallet.js"></script><style>.sbx[hidden]{display:none}</style>
+<script id="env-badge-script">
+fetch('/api/config').then(r=>r.json()).then(c=>{
+  if (c.env !== 'live') document.querySelectorAll('.sbx').forEach(e=>e.hidden=false);
+}).catch(()=>{document.querySelectorAll('.sbx').forEach(e=>e.hidden=false);});
+</script>
+</body></html>
