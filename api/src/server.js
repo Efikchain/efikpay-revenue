@@ -13,6 +13,7 @@ import {
   authRequired
 } from "./auth.js";
 import { paymentRouter, stripeWebhookHandler } from "./payments.js";
+import paystackRouter, { paystackWebhookHandler } from "./paystack.js";
 
 const app = express();
 app.get('/api/config', (req, res) => res.json({ env: process.env.APP_ENV === 'production' ? 'live' : 'sandbox' }));
@@ -29,6 +30,8 @@ app.use(
 );
 
 app.post("/api/payments/webhook", express.raw({ type: "application/json" }), stripeWebhookHandler);
+app.post("/api/paystack/webhook", express.raw({ type: "application/json" }), paystackWebhookHandler);
+app.use("/api/paystack", paystackRouter);
 app.use(express.json({
   limit: "1mb"
 }));
