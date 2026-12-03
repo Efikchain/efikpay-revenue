@@ -44,7 +44,28 @@ catch(e){if(e.message==='Duplicate request'){sendKey=null;msg('sendmsg','This tr
 function copy(t){if(!t||t==='—')return toast('Nothing to copy yet');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Copied')}).catch(function(){toast('Copy failed')})}
 function soon(t){$('soontitle').textContent=t;$('soontext').textContent=NOTE[t]||'This feature is coming soon.';show('soon',t==='Savings'?'savings':t==='Support'?'support':'home')}
 function reports(){var d=new Date(),i=0,o=0;txs.forEach(function(x){var t=new Date(x.created_at);if(t.getMonth()===d.getMonth()&&t.getFullYear()===d.getFullYear()){if(x.direction==='credit')i+=Number(x.amount);else o+=Number(x.amount)}});$('rin').textContent=money(i);$('rout').textContent=money(o);show('reports')}
-var GO={home:home,send:function(){msg('sendmsg');show('send')},receive:function(){$('eidbig').textContent=(user&&user.account_number)||'—';show('receive')},txs:function(){renderTxs();show('txs')},reports:reports,
+async function addMoney(){
+  show('addmoney');
+  $('ambox').hidden=true;
+  msg('ammsg','Loading...');
+  try{
+    var r;
+    try{r=await api('/api/paystack/account')}
+    catch(e){
+      if(e.message==='No account number yet.')r=await api('/api/paystack/account',{method:'POST'});
+      else throw e;
+    }
+    var a=r.account||{};
+    $('ambank').textContent=a.bank_name||'-';
+    $('amname').textContent=a.account_name||'-';
+    $('amnum').textContent=a.account_number||'-';
+    $('ambox').hidden=false;
+    msg('ammsg');
+  }catch(e){
+    msg('ammsg',/not available/i.test(e.message)?'Bank deposits are not available yet. They open as soon as our payment partner approves EfikPay.':e.message);
+  }
+}
+var GO={addmoney:addMoney,home:home,send:function(){msg('sendmsg');show('send')},receive:function(){$('eidbig').textContent=(user&&user.account_number)||'—';show('receive')},txs:function(){renderTxs();show('txs')},reports:reports,
 me:function(){var u=user||{};$('mname').textContent=((u.first_name||'')+' '+(u.last_name||'')).trim()||'—';$('memail').textContent=u.email||'—';$('mphone').textContent=u.phone||'—';$('mid').textContent=u.account_number||'—';$('mkyc').textContent=u.kyc_status==='verified'?'Verified':'Pending';show('me')},
 savings:function(){soon('Savings')},support:function(){soon('Support')}};
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-soon],[data-copy],[data-f]');if(!t)return;
